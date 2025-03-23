@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Expense Tracker</string>
+    <string name="expense_tracker">Expense Tracker</string>
+    <string name="_10_000">$ 10,000</string>
+    <string name="bills">Bills</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+</resources>
