@@ -22,4 +22,14 @@
             android:name="mesaj"
             app:argType="com.example.expensetracker.Mesajlar" />
     </fragment>
+    <fragment
+        android:id="@+id/harcamalarFragment"
+        android:name="com.example.expensetracker.HarcamalarFragment"
+        android:label="fragment_harcamalar"
+        tools:layout="@layout/fragment_harcamalar" />
+    <fragment
+        android:id="@+id/hedefUrunFragment"
+        android:name="com.example.expensetracker.HedefUrunFragment"
+        android:label="fragment_hedef_urun"
+        tools:layout="@layout/fragment_hedef_urun" />
 </navigation>

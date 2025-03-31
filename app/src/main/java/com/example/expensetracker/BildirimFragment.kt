@@ -1,10 +1,12 @@
 package com.example.expensetracker
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.OnBackPressedCallback
 import androidx.navigation.fragment.navArgs
 import com.example.expensetracker.databinding.FragmentAnaSayfaBinding
 import com.example.expensetracker.databinding.FragmentBildirimBinding
@@ -18,11 +20,11 @@ class BildirimFragment : Fragment() {
 
         val bundle:BildirimFragmentArgs by navArgs()
 
-        val mesaj1 =bundle.mesaj
         val mesaj1Tarih= bundle.mesaj.tarih
         val mesaj1Mesaj= bundle.mesaj.mesaj
+        binding.textView5.text ="$mesaj1Mesaj - $mesaj1Tarih"
 
-    binding.textView5.text ="$mesaj1Mesaj - $mesaj1Tarih"
+
         return binding.root
     }
 }

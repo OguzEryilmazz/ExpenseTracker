@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/anaSayfaFragment"
+        android:icon="@drawable/my_home_duru"
+        android:title="Home Page" />
+    <item
+        android:id="@+id/harcamalarFragment"
+        android:icon="@drawable/my_payments"
+        android:title="Expenses" />
+    <item
+        android:id="@+id/hedefUrunFragment"
+        android:icon="@drawable/my_savings"
+        android:title="Goals" />
+</menu>
