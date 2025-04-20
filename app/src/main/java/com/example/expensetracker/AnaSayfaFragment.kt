@@ -1,61 +1,52 @@
 package com.example.expensetracker
 
+import SavesViewModel
+import android.graphics.Color
 import android.os.Bundle
+import android.provider.CalendarContract
 import android.view.*
-import android.widget.TextView
 import androidx.fragment.app.Fragment
-import androidx.navigation.NavController
+import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.Navigation
 import androidx.navigation.fragment.findNavController
 import com.example.expensetracker.databinding.FragmentAnaSayfaBinding
+import com.google.android.material.snackbar.Snackbar
+import androidx.core.graphics.toColorInt
 
 class AnaSayfaFragment : Fragment() {
-    private var originalText: String = "Expense Tracker"
     private lateinit var binding: FragmentAnaSayfaBinding
-    private lateinit var navController: NavController
+    private lateinit var savesViewModel: SavesViewModel
+
+    private val goal = 10000
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View {
         binding = FragmentAnaSayfaBinding.inflate(inflater, container, false)
 
-        navController = findNavController()
+        // ViewModel tanımı
+        savesViewModel = ViewModelProvider(requireActivity())[SavesViewModel::class.java]
 
-        navController.addOnDestinationChangedListener { _, destination, _ ->
-            val destinationId = destination.id
-            when (destinationId) {
-                R.id.anaSayfaFragment -> updateToolbarText(originalText)
-                R.id.bildirimFragment -> updateToolbarText("Notifications")
-                R.id.harcamalarFragment->updateToolbarText("Expenses")
-                R.id.hedefUrunFragment ->updateToolbarText("Goals")
-                else -> updateToolbarText("Expense Tracker")
+        savesViewModel.totalSaves.observe(viewLifecycleOwner) { totalSaves ->
+            val saves = totalSaves ?: 0
+
+            this.binding.textViewCash.text = "$saves$"
+
+            val oran = ((saves.toDouble() / goal) * 100).toInt()
+            binding.progressBar.progress = oran.coerceIn(0, 100)
+
+            if (oran >= 100) {
+                binding.textViewCash.setTextColor("#FFD600".toColorInt())
+                Snackbar.make(
+                    binding.root, "CONGRATSS!! You reached your goal",
+                    Snackbar.LENGTH_SHORT
+                )
+                    .setBackgroundTint(Color.CYAN)
+                    .setTextColor(Color.BLUE)
+                    .show()
             }
-        }
 
-        binding.buttonBildirim.setOnClickListener {
-            val mesaj = Mesajlar(19, "Mesaj gönderildi.")
-            val gecis = AnaSayfaFragmentDirections.bildirimGecis(mesaj = mesaj)
-            Navigation.findNavController(it).navigate(gecis)
         }
-
         return binding.root
-
-
     }
-
-    private fun updateToolbarText(newText: String) {
-        val activity = activity as MainActivity
-        val toolbar = activity.findViewById<androidx.appcompat.widget.Toolbar>(R.id.toolbar)
-        val toolbarTextView = toolbar.findViewById<TextView>(R.id.baslik_ID)
-
-        toolbarTextView.text = newText
-    }
-
-    override fun onResume() {
-        super.onResume()
-        updateToolbarText(originalText)
-    }
-
-
-
 }

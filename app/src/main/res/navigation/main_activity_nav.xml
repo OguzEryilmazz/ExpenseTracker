@@ -12,6 +12,9 @@
         <action
             android:id="@+id/bildirimGecis"
             app:destination="@id/bildirimFragment" />
+        <action
+            android:id="@+id/ekleGecis"
+            app:destination="@id/bottomSheetFragment" />
     </fragment>
     <fragment
         android:id="@+id/bildirimFragment"
@@ -32,4 +35,32 @@
         android:name="com.example.expensetracker.HedefUrunFragment"
         android:label="fragment_hedef_urun"
         tools:layout="@layout/fragment_hedef_urun" />
+    <dialog
+        android:id="@+id/bottomSheetFragment"
+        android:name="com.example.expensetracker.BottomSheetFragment"
+        android:label="fragment_bottom_sheet"
+        tools:layout="@layout/fragment_bottom_sheet" >
+        <action
+            android:id="@+id/birikimEkleGecis"
+            app:destination="@id/birikimEkleFragment"
+            app:popUpTo="@id/birikimEkleFragment" />
+        <action
+            android:id="@+id/harcamaEkleGecis"
+            app:destination="@id/harcamaEkleFragment"
+            app:popUpTo="@id/harcamaEkleFragment" />
+    </dialog>
+    <fragment
+        android:id="@+id/birikimEkleFragment"
+        android:name="com.example.expensetracker.BirikimEkleFragment"
+        android:label="fragment_birikim_ekle"
+        tools:layout="@layout/fragment_birikim_ekle" />
+    <fragment
+        android:id="@+id/harcamaEkleFragment"
+        android:name="com.example.expensetracker.HarcamaEkleFragment"
+        android:label="fragment_harcama_ekle"
+        tools:layout="@layout/fragment_harcama_ekle" >
+        <action
+            android:id="@+id/gecisHarcamalar"
+            app:destination="@id/harcamalarFragment" />
+    </fragment>
 </navigation>

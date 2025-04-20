@@ -1,28 +1,89 @@
 package com.example.expensetracker
 
 import android.os.Bundle
+import android.util.Log
 import android.widget.TextView
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.navigation.Navigation
-import androidx.navigation.fragment.NavHostFragment
-import androidx.navigation.ui.NavigationUI
-import com.example.expensetracker.databinding.ActivityMainBinding
+import androidx.appcompat.widget.Toolbar
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
 
- class MainActivity : AppCompatActivity() {
+
+import androidx.navigation.fragment.NavHostFragment
+
+import androidx.navigation.ui.setupWithNavController
+
+import com.example.expensetracker.databinding.ActivityMainBinding
+import com.example.expensetracker.room.AppDatabase
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+
+class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
+        enableEdgeToEdge()
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
+            insets
+        }
 
+        createDatabase()
 
-        val navHostFragment1 =supportFragmentManager.findFragmentById(R.id.navHostFragment1) as NavHostFragment
+        val navController = (supportFragmentManager
+            .findFragmentById(R.id.navHostFragment1) as NavHostFragment).navController
+        binding.bottomNavView.setupWithNavController(navController)
 
-        NavigationUI.setupWithNavController(binding.bottomNavView , navHostFragment1.navController)
-
+        binding.toolbar.setOnMenuItemClickListener { menuItem ->
+            when (menuItem.itemId) {
+                R.id.bildirimMenu -> {
+                    navController.navigate(R.id.bildirimFragment)
+                    true
+                }
+                R.id.ekleMenu -> {
+                    navController.navigate(R.id.bottomSheetFragment)
+                    true
+                }
+                else -> false
+            }
+        }
+        navController.addOnDestinationChangedListener { _, destination, _ ->
+            val destinationId = destination.id
+            when (destinationId) {
+                R.id.anaSayfaFragment -> updateToolbarText("Expense Tracker")
+                R.id.bildirimFragment -> updateToolbarText("Notifications")
+                R.id.harcamalarFragment -> updateToolbarText("Expenses")
+                R.id.hedefUrunFragment -> updateToolbarText("Goals")
+                R.id.harcamaEkleFragment -> updateToolbarText("Add Expenses")
+                R.id.birikimEkleFragment -> updateToolbarText("Add Savings")
+                R.id.bottomSheetFragment -> return@addOnDestinationChangedListener
+                else -> updateToolbarText("Expense Tracker")
+            }
+        }
 
     }
 
- }
+    private fun updateToolbarText(newText: String) {
+        val toolbar = findViewById<Toolbar>(R.id.toolbar)
+        val toolbarTextView = toolbar.findViewById<TextView>(R.id.baslik_ID)
+        toolbarTextView.text = newText
+    }
+
+    private fun createDatabase() {
+        // Coroutine içinde işlemi başlatıyoruz
+        lifecycleScope.launch {
+            // Veritabanını arka planda oluşturuyoruz
+            withContext(Dispatchers.IO) {
+                val database = AppDatabase.invoke(applicationContext)
+            }
+        }
+    }
+}

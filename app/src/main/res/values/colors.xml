@@ -5,6 +5,8 @@
     <color name="anaRenkParlak">#63F25E</color>
     <color name="iconlar">#F2F2F2</color>
     <color name="siyahYazi">#0D0D0D</color>
+    <color name="opakSiyah">#FF000000</color>
     <color name="para">#FB6785BA</color>
-
+    <color name="mavi">#90CAF9</color>
+    <color name="koyuMavi">#1565C0</color>
 </resources>
