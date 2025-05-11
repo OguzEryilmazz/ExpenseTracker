@@ -9,41 +9,51 @@ import androidx.lifecycle.ViewModelProvider
 import com.example.expensetracker.databinding.FragmentAnaSayfaBinding
 import com.google.android.material.snackbar.Snackbar
 import androidx.core.graphics.toColorInt
+import com.example.expensetracker.viewmodel.GoalsViewModel
 
 class AnaSayfaFragment : Fragment() {
     private lateinit var binding: FragmentAnaSayfaBinding
     private lateinit var savesViewModel: SavesViewModel
-
-    private val goal = 10000
-
+    private lateinit var goalsViewModel: GoalsViewModel
+    private var alreadyShown = false
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View {
         binding = FragmentAnaSayfaBinding.inflate(inflater, container, false)
 
-        // ViewModel tanımı
+        // ViewModel'ları tanımlıyoruz
         savesViewModel = ViewModelProvider(requireActivity())[SavesViewModel::class.java]
+        goalsViewModel = ViewModelProvider(requireActivity())[GoalsViewModel::class.java]
+
 
         savesViewModel.totalSaves.observe(viewLifecycleOwner) { totalSaves ->
-            val saves = totalSaves ?: 0
-
-            this.binding.textViewCash.text = "$saves$"
-
-            val oran = ((saves.toDouble() / goal) * 100).toInt()
-            binding.progressBar.progress = oran.coerceIn(0, 100)
-
-            if (oran >= 100) {
-                binding.textViewCash.setTextColor("#FFD600".toColorInt())
-                Snackbar.make(
-                    binding.root, "CONGRATSS!! You reached all your goals",
-                    Snackbar.LENGTH_SHORT
-                )
-                    .setBackgroundTint(Color.CYAN)
-                    .setTextColor(Color.BLUE)
-                    .show()
+            goalsViewModel.totalGoalsPrice.observe(viewLifecycleOwner) { totalGoals ->
+                updateUI(totalSaves ?: 0, totalGoals ?: 1)
             }
-
         }
+
         return binding.root
+    }
+
+    private fun updateUI(saves: Int, goal: Int) {
+        binding.textViewCash.text = "$saves ₺"
+
+        val oran = ((saves.toDouble() / goal) * 100).toInt().coerceIn(0, 100)
+        binding.progressBar.progress = oran
+
+        if (oran >= 100 && !alreadyShown) {
+            alreadyShown =true
+            binding.textViewCash.setTextColor("#FFD600".toColorInt())
+            Snackbar.make(
+                binding.root, "CONGRATSS!! You reached all your goals",
+                Snackbar.LENGTH_SHORT
+            )
+                .setBackgroundTint(Color.CYAN)
+                .setTextColor(Color.BLUE)
+                .show()
+        }else if (oran < 100) {
+            alreadyShown = false  // Yeni hedef eklendiyse tekrar gösterilebilir hale gelsin
+            binding.textViewCash.setTextColor("#FB6785BA".toColorInt())
+        }
     }
 }

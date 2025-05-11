@@ -16,9 +16,11 @@ class GoalsViewModel(application: Application) : AndroidViewModel(application) {
     // LiveData kullanarak verileri gözlemleyebiliriz
     val allGoals: LiveData<List<Goals>> = goalsDao.getAllGoals()
 
+    val totalGoalsPrice: LiveData<Int> = goalsDao.getTotalGoalsPrice()
+
     fun insertGoal(goals: Goals) {
         viewModelScope.launch(Dispatchers.IO) {
-            goalsDao.insertGoals(goals )  // Veriyi kaydediyoruz
+            goalsDao.insertGoals(goals)  // Veriyi kaydediyoruz
         }
     }
 
@@ -28,3 +30,4 @@ class GoalsViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 }
+

@@ -17,6 +17,9 @@ interface GoalsDao {
     @Query("SELECT * FROM goals ORDER BY goals_id DESC")
     fun getAllGoals(): LiveData<List<Goals>>
 
+    @Query("SELECT SUM(goals_price) FROM goals")
+    fun getTotalGoalsPrice(): LiveData<Int>
+
     @Delete
     fun deleteGoals(goals: Goals)
 
