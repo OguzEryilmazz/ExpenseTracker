@@ -11,7 +11,6 @@ import android.animation.AnimatorSet
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.animation.ObjectAnimator
-import android.annotation.SuppressLint
 import android.graphics.Color
 import android.widget.ImageView
 import androidx.lifecycle.ViewModelProvider
@@ -26,10 +25,29 @@ class BirikimEkleFragment : Fragment() {
     private lateinit var binding: FragmentBirikimEkleBinding
     private lateinit var savesViewModel: SavesViewModel
 
-    @SuppressLint("ResourceAsColor")
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         binding = FragmentBirikimEkleBinding.inflate(inflater, container, false)
         savesViewModel = ViewModelProvider(requireActivity())[SavesViewModel::class.java]
+
+        binding.editDate.isFocusable = false
+        binding.editDate.isFocusableInTouchMode = false
+        binding.editDate.setOnClickListener {
+            val dp1 = MaterialDatePicker.Builder.datePicker()
+                .setTitleText("Select the Date")
+                .build()
+
+            dp1.show(parentFragmentManager, "date_picker")
+
+            dp1.addOnPositiveButtonClickListener {
+                val df1 = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
+                val date = df1.format(it)
+                binding.editDate.setText(date)
+            }
+        }
 
         binding.buttonDate.setOnClickListener {
             val dp = MaterialDatePicker.Builder.datePicker()
@@ -44,46 +62,49 @@ class BirikimEkleFragment : Fragment() {
                 binding.editDate.setText(date)
             }
         }
+        binding.saveButton.isActivated = true
 
         binding.saveButton.setOnClickListener {
-            val alinanTarih = binding.editDate.text.toString()
-            val alinanDeger = binding.editPrice.text.toString()
-
-            if (alinanDeger.isEmpty() || alinanTarih.isEmpty()) {
-                Snackbar.make(
-                    binding.root, R.string.addWarning,
-                    Snackbar.LENGTH_SHORT
-                )
-                    .setBackgroundTint(Color.WHITE)
-                    .setTextColor(Color.RED)
-                    .show()
-            } else {
-                Snackbar.make(
-                    binding.root, "Date : $alinanTarih - Price: $alinanDeger saved ",
-                    Snackbar.LENGTH_SHORT
-                )
-                    .setBackgroundTint(Color.CYAN)
-                    .setTextColor(Color.BLUE)
-                    .show()
-
-                val newSaves = Saves(
-                    saves_price = alinanDeger.toInt(),
-                    saves_date = alinanTarih,
-                    saves_dollar = 100,
-                    saves_euro = 100
-                )
-
-                savesViewModel.insertSave(newSaves) // ViewModel üzerinden kayıt
-
-                requireActivity().onBackPressedDispatcher.onBackPressed()
-
-                val coinImage: ImageView = binding.coinImage.also {
-                    animateCoin(it)
-                }
-            }
+            saveSaves()
         }
 
         return binding.root
+    }
+
+    fun saveSaves() {
+        val alinanTarih = binding.editDate.text.toString()
+        val alinanDeger = binding.editPrice.text.toString()
+
+        if (alinanDeger.isEmpty() || alinanTarih.isEmpty()) {
+            Snackbar.make(
+                binding.root, R.string.addWarning,
+                Snackbar.LENGTH_SHORT
+            )
+                .setBackgroundTint(Color.WHITE)
+                .setTextColor(Color.RED)
+                .show()
+        } else {
+            Snackbar.make(
+                binding.root, "Date : $alinanTarih - Price: $alinanDeger saved ",
+                Snackbar.LENGTH_SHORT
+            )
+                .setBackgroundTint(Color.CYAN)
+                .setTextColor(Color.BLUE)
+                .show()
+            binding.saveButton.isActivated = false
+            val newSaves = Saves(
+                saves_price = alinanDeger.toInt(),
+                saves_date = alinanTarih,
+                saves_dollar = 100,
+                saves_euro = 100
+            )
+
+            savesViewModel.insertSave(newSaves)
+
+            val coinImage: ImageView = binding.coinImage.also {
+                animateCoin(it)
+            }
+        }
     }
 
     private fun animateCoin(coinImage: ImageView) {
@@ -105,11 +126,17 @@ class BirikimEkleFragment : Fragment() {
             playSequentially(jumpUp, hold, fadeOut)
             addListener(object : AnimatorListenerAdapter() {
                 override fun onAnimationEnd(animation: Animator) {
+                    binding.saveButton.isActivated = true
+                    parentFragmentManager.popBackStack()
                     super.onAnimationEnd(animation)
                     coinImage.visibility = View.GONE
                 }
             })
             start()
         }
+
+
+        }
     }
-}
+
+

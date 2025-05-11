@@ -8,7 +8,7 @@ import com.example.expensetracker.data.entity.Expenses
 import com.example.expensetracker.data.entity.Goals
 import com.example.expensetracker.data.entity.Saves
 
-@Database(entities =[Expenses ::class , Goals::class , Saves::class] , version =7  )
+@Database(entities =[Expenses ::class , Goals::class , Saves::class] , version =8  )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun expensesDao() : ExpensesDao
     abstract fun goalsDao() : GoalsDao
@@ -33,9 +33,7 @@ abstract class AppDatabase : RoomDatabase() {
                 AppDatabase::class.java,
                 "expenses_db"
             )
-                .fallbackToDestructiveMigration()
                 .build()
     }
-
 
 }

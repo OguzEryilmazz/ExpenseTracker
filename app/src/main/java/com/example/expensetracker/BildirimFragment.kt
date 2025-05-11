@@ -11,10 +11,14 @@ import com.example.expensetracker.databinding.FragmentBildirimBinding
 
 class BildirimFragment : Fragment() {
     private lateinit var binding: FragmentBildirimBinding
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         binding = FragmentBildirimBinding.inflate(inflater, container, false)
 
-        binding.searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener{
+        binding.searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
             override fun onQueryTextChange(p0: String?): Boolean {
                 return true
             }

@@ -1,5 +1,6 @@
 package com.example.expensetracker.room
 
+import androidx.lifecycle.LiveData
 import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
@@ -11,14 +12,15 @@ import com.example.expensetracker.data.entity.Expenses
 interface ExpensesDao {
 
     @Insert
-    fun insertExpense(expense: Expenses)
+     fun insertExpense(expense: Expenses)
 
     @Query("SELECT * FROM expenses ORDER BY expenses_id DESC")
-    fun getAllExpenses(): List<Expenses>
+    fun getAllExpenses(): LiveData<List<Expenses>>
 
     @Delete
     fun deleteExpense(expense: Expenses)
 
     @Update
-    fun updateExpense(expense: Expenses)
+     fun updateExpense(expense: Expenses)
 }
+

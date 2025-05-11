@@ -14,4 +14,7 @@
     <string name="addWarning">Please make sure about date and price are correct , then try again</string>
     <string name="expensesWarning">Please make sure about date  , type and price are correct , then try again</string>
     <string name="mainSnackbar">CONGRATS!! You reached your goal</string>
+    <string name="goalsText">Purpose fuels innovation, innovation powers the economy.</string>
+    <string name="goalsWarning">Please make sure about all empty spaces should be filled</string>
+
 </resources>

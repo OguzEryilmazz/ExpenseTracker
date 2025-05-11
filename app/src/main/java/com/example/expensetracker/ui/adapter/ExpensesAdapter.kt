@@ -6,16 +6,11 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.expensetracker.data.entity.Expenses
 import com.example.expensetracker.databinding.CardDesignBinding
 
+class ExpensesAdapter : RecyclerView.Adapter<ExpensesAdapter.ExpenseViewHolder>() {
 
-class ExpensesAdapter(var expensesList: List<Expenses>, private val  onDeleteClick :(Expenses)-> Unit) :
-    RecyclerView.Adapter<ExpensesAdapter.ExpenseViewHolder>() {
+    private var expensesList: List<Expenses> = listOf()
 
-
-    inner class ExpenseViewHolder(val binding: CardDesignBinding) :
-        RecyclerView.ViewHolder(binding.root) {
-
-
-    }
+    inner class ExpenseViewHolder(val binding: CardDesignBinding) : RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ExpenseViewHolder {
         val binding = CardDesignBinding.inflate(LayoutInflater.from(parent.context), parent, false)
@@ -35,4 +30,11 @@ class ExpensesAdapter(var expensesList: List<Expenses>, private val  onDeleteCli
     override fun getItemCount(): Int {
         return expensesList.size
     }
+
+    fun updateExpenses(expenses: List<Expenses>) {
+        expensesList = expenses
+        notifyDataSetChanged()
+    }
+
+    var onDeleteClick: (Expenses) -> Unit = {}
 }

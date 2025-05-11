@@ -3,12 +3,9 @@ package com.example.expensetracker
 import SavesViewModel
 import android.graphics.Color
 import android.os.Bundle
-import android.provider.CalendarContract
 import android.view.*
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
-import androidx.navigation.Navigation
-import androidx.navigation.fragment.findNavController
 import com.example.expensetracker.databinding.FragmentAnaSayfaBinding
 import com.google.android.material.snackbar.Snackbar
 import androidx.core.graphics.toColorInt
@@ -38,7 +35,7 @@ class AnaSayfaFragment : Fragment() {
             if (oran >= 100) {
                 binding.textViewCash.setTextColor("#FFD600".toColorInt())
                 Snackbar.make(
-                    binding.root, "CONGRATSS!! You reached your goal",
+                    binding.root, "CONGRATSS!! You reached all your goals",
                     Snackbar.LENGTH_SHORT
                 )
                     .setBackgroundTint(Color.CYAN)

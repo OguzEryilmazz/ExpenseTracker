@@ -1,7 +1,6 @@
 package com.example.expensetracker
 
 import android.os.Bundle
-import android.util.Log
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -64,6 +63,7 @@ class MainActivity : AppCompatActivity() {
                 R.id.hedefUrunFragment -> updateToolbarText("Goals")
                 R.id.harcamaEkleFragment -> updateToolbarText("Add Expenses")
                 R.id.birikimEkleFragment -> updateToolbarText("Add Savings")
+                R.id.hedefEkleFragment -> updateToolbarText("Add Goals")
                 R.id.bottomSheetFragment -> return@addOnDestinationChangedListener
                 else -> updateToolbarText("Expense Tracker")
             }
