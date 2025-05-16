@@ -12,9 +12,16 @@ class SavesViewModel(application: Application) : AndroidViewModel(application) {
 
     val totalSaves: LiveData<Int> = savesDao.getTotalSaves()
 
+    val allSaves : LiveData<List<Saves>> =savesDao.getAllSaves()
+
     fun insertSave(save: Saves) {
         viewModelScope.launch(Dispatchers.IO) {
             savesDao.insertSaves(save)
+        }
+    }
+    fun deleteSave (save: Saves){
+        viewModelScope.launch(Dispatchers.IO) {
+            savesDao.deleteSaves(save)
         }
     }
 }

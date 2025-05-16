@@ -24,7 +24,6 @@ class GoalsAdapter : RecyclerView.Adapter<GoalsAdapter.GoalViewHolder>() {
 
     override fun onBindViewHolder(holder: GoalViewHolder, position: Int) {
         val goal =goalsList[position]
-        holder.binding.textViewGoals.text= goal.goals_name
         holder.binding.textViewGoals.text = goal.goals_name
         holder.binding.textGoalPrice.text =goal.goals_price.toString()
         holder.binding.goalsDelete.setOnClickListener {

@@ -9,9 +9,13 @@ import androidx.lifecycle.ViewModelProvider
 import com.example.expensetracker.databinding.FragmentAnaSayfaBinding
 import com.google.android.material.snackbar.Snackbar
 import androidx.core.graphics.toColorInt
+import androidx.recyclerview.widget.GridLayoutManager
+import com.example.expensetracker.ui.adapter.SavesAdapter
 import com.example.expensetracker.viewmodel.GoalsViewModel
 
 class AnaSayfaFragment : Fragment() {
+
+    private lateinit var adapter : SavesAdapter
     private lateinit var binding: FragmentAnaSayfaBinding
     private lateinit var savesViewModel: SavesViewModel
     private lateinit var goalsViewModel: GoalsViewModel
@@ -25,11 +29,22 @@ class AnaSayfaFragment : Fragment() {
         savesViewModel = ViewModelProvider(requireActivity())[SavesViewModel::class.java]
         goalsViewModel = ViewModelProvider(requireActivity())[GoalsViewModel::class.java]
 
+        adapter = SavesAdapter()
+        adapter.onDeleteClick = { savesToDelete ->
+            savesViewModel.deleteSave((savesToDelete))
+
+        }
 
         savesViewModel.totalSaves.observe(viewLifecycleOwner) { totalSaves ->
             goalsViewModel.totalGoalsPrice.observe(viewLifecycleOwner) { totalGoals ->
                 updateUI(totalSaves ?: 0, totalGoals ?: 1)
             }
+        }
+        binding.mainRv.layoutManager = GridLayoutManager(requireContext() ,2)
+        binding.mainRv.adapter =adapter
+
+        savesViewModel.allSaves.observe(viewLifecycleOwner) {savesList ->
+            adapter.updateSaves(savesList)
         }
 
         return binding.root

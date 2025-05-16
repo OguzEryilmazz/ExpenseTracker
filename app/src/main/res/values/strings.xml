@@ -4,8 +4,8 @@
     <string name="_10_000">$ 10,000</string>
     <string name="bills">Bills</string>
     <string name="baslikBildirim">Bildirimler</string>
-    <string name="sellButton">Harcama Ekle</string>
-    <string name="addButton">Birikim Ekle</string>
+    <string name="sellButton">Add Expenses</string>
+    <string name="addButton">Add Saves</string>
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="ekleMenu">Add</string>
     <string name="bildirimMenu">Notifications</string>

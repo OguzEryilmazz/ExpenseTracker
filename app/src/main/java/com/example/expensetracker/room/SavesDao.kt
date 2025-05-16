@@ -16,7 +16,7 @@ interface SavesDao {
     fun insertSaves(saves: Saves)
 
     @Query("SELECT * FROM saves ORDER BY saves_id DESC")
-    fun getAllSaves(): List<Saves>
+    fun getAllSaves(): LiveData<List<Saves>>
 
     @Query("SELECT SUM(saves_price) FROM saves")
     fun getTotalSaves(): LiveData<Int>

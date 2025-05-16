@@ -1,5 +1,9 @@
 package com.example.expensetracker
 
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.content.Context
+import android.os.Build
 import android.os.Bundle
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
@@ -34,7 +38,7 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
             insets
         }
-
+        createNotificationChannel(this)
         createDatabase()
 
         val navController = (supportFragmentManager
@@ -70,6 +74,21 @@ class MainActivity : AppCompatActivity() {
         }
 
     }
+
+    fun createNotificationChannel(context: Context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val name = "Genel Bildirimler"
+            val descriptionText = "Uygulama bildirimleri"
+            val importance = NotificationManager.IMPORTANCE_DEFAULT
+            val channel = NotificationChannel("kanal_id", name, importance).apply {
+                description = descriptionText
+            }
+            val notificationManager: NotificationManager =
+                context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            notificationManager.createNotificationChannel(channel)
+        }
+    }
+
 
     private fun updateToolbarText(newText: String) {
         val toolbar = findViewById<Toolbar>(R.id.toolbar)

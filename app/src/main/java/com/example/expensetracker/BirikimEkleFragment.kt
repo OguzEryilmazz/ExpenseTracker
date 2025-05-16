@@ -71,6 +71,7 @@ class BirikimEkleFragment : Fragment() {
         return binding.root
     }
 
+
     fun saveSaves() {
         val alinanTarih = binding.editDate.text.toString()
         val alinanDeger = binding.editPrice.text.toString()
@@ -136,7 +137,7 @@ class BirikimEkleFragment : Fragment() {
         }
 
 
-        }
     }
+}
 
 

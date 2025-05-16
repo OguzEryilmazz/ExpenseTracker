@@ -8,6 +8,7 @@ import com.example.expensetracker.databinding.CardDesignBinding
 
 class ExpensesAdapter : RecyclerView.Adapter<ExpensesAdapter.ExpenseViewHolder>() {
 
+    private var fullList: List<Expenses> = listOf()
     private var expensesList: List<Expenses> = listOf()
 
     inner class ExpenseViewHolder(val binding: CardDesignBinding) : RecyclerView.ViewHolder(binding.root)
@@ -27,11 +28,26 @@ class ExpensesAdapter : RecyclerView.Adapter<ExpensesAdapter.ExpenseViewHolder>(
         }
     }
 
+    fun filterExpenses(query: String) {
+        val filteredList = if (query.isEmpty()) {
+            fullList
+        } else {
+            val matched = fullList.filter {
+                it.expenses_type.contains(query, ignoreCase = true)
+            }
+            matched + fullList.filterNot { it in matched }
+        }
+
+        expensesList = filteredList
+        notifyDataSetChanged()
+    }
+
     override fun getItemCount(): Int {
         return expensesList.size
     }
 
     fun updateExpenses(expenses: List<Expenses>) {
+        fullList = expenses
         expensesList = expenses
         notifyDataSetChanged()
     }
