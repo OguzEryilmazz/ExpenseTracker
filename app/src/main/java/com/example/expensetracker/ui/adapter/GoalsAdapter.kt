@@ -12,6 +12,9 @@ import com.example.expensetracker.databinding.CardDesignGoalsBinding
 class GoalsAdapter : RecyclerView.Adapter<GoalsAdapter.GoalViewHolder>() {
 
     private var goalsList: List<Goals> =listOf()
+    private var currencyState = 0
+    private var usdRate = 1.0
+    private var eurRate = 1.0
 
     inner class GoalViewHolder(val binding: CardDesignGoalsBinding): RecyclerView.ViewHolder(binding.root)
 
@@ -23,8 +26,15 @@ class GoalsAdapter : RecyclerView.Adapter<GoalsAdapter.GoalViewHolder>() {
 
     override fun onBindViewHolder(holder: GoalViewHolder, position: Int) {
         val goal =goalsList[position]
+
+        val(convertedAmount , symbol) =when (currencyState){
+            1-> Pair(goal.goals_price*usdRate , "$")
+            2-> Pair (goal.goals_price * eurRate , "€")
+            else -> Pair(goal.goals_price.toDouble() , "₺")
+        }
         holder.binding.textViewGoals.text = goal.goals_name
-        holder.binding.textGoalPrice.text =goal.goals_price.toString()
+        holder.binding.textGoalPrice.text =String.format("%.2f", convertedAmount)
+        holder.binding.goalsCurrency.text =symbol
         holder.binding.goalsDelete.setOnClickListener {
             onDeleteClick(goal)
         }
@@ -42,6 +52,13 @@ class GoalsAdapter : RecyclerView.Adapter<GoalsAdapter.GoalViewHolder>() {
 
     fun updateGoals(goals: List<Goals>){
         goalsList = goals
+        notifyDataSetChanged()
+    }
+
+    fun setCurrency(state: Int, usd: Double, eur: Double) {
+        this.currencyState = state
+        this.usdRate = usd
+        this.eurRate = eur
         notifyDataSetChanged()
     }
     var onDeleteClick :(Goals) -> Unit ={}

@@ -46,6 +46,7 @@
                 android:layout_marginTop="32dp"
                 android:fontFamily="@font/abril_fatface"
                 android:text="TextView"
+                android:textSize="24sp"
                 android:textStyle="italic"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHorizontal_bias="0.5"
@@ -69,6 +70,7 @@
                 android:layout_marginStart="4dp"
                 android:fontFamily="@font/abril_fatface"
                 android:text="@string/currency"
+                android:textSize="24sp"
                 app:layout_constraintBottom_toBottomOf="@+id/textGoalPrice"
                 app:layout_constraintStart_toEndOf="@+id/textGoalPrice"
                 app:layout_constraintTop_toTopOf="@+id/textGoalPrice" />

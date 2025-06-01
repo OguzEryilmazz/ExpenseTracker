@@ -22,6 +22,7 @@ import com.google.android.material.snackbar.Snackbar
 import androidx.core.graphics.toColorInt
 import kotlinx.coroutines.launch
 
+
 class AnaSayfaFragment : Fragment() {
 
     private lateinit var binding: FragmentAnaSayfaBinding
@@ -48,6 +49,7 @@ class AnaSayfaFragment : Fragment() {
         notificationsViewModel = ViewModelProvider(requireActivity())[NotificationsViewModel::class.java]
 
         currencyDataStore = CurrencyDataStore(requireContext())
+
 
         adapter = SavesAdapter()
         adapter.onDeleteClick = { savesToDelete ->

@@ -48,6 +48,7 @@
                 android:layout_marginStart="16dp"
                 android:fontFamily="@font/abril_fatface"
                 android:text="1000"
+                android:textSize="20sp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/textViewType" />
@@ -70,6 +71,7 @@
                 android:layout_marginStart="4dp"
                 android:fontFamily="@font/abril_fatface"
                 android:text="@string/currency"
+                android:textSize="20sp"
                 app:layout_constraintBottom_toBottomOf="@+id/textViewPrice"
                 app:layout_constraintStart_toEndOf="@+id/textViewPrice"
                 app:layout_constraintTop_toTopOf="@+id/textViewPrice" />
