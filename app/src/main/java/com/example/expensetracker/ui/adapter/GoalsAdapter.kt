@@ -15,7 +15,6 @@ class GoalsAdapter : RecyclerView.Adapter<GoalsAdapter.GoalViewHolder>() {
 
     inner class GoalViewHolder(val binding: CardDesignGoalsBinding): RecyclerView.ViewHolder(binding.root)
 
-
     @SuppressLint("SuspiciousIndentation")
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): GoalViewHolder {
     val binding = CardDesignGoalsBinding.inflate(LayoutInflater.from(parent.context),parent,false)
@@ -42,7 +41,7 @@ class GoalsAdapter : RecyclerView.Adapter<GoalsAdapter.GoalViewHolder>() {
     }
 
     fun updateGoals(goals: List<Goals>){
-        goalsList=goals
+        goalsList = goals
         notifyDataSetChanged()
     }
     var onDeleteClick :(Goals) -> Unit ={}

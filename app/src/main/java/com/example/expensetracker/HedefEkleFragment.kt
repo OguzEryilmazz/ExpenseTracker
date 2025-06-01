@@ -71,7 +71,7 @@ class HedefEkleFragment : Fragment() {
 
                 goalsViewModel.insertGoal(newGoal)
 
-                Snackbar.make(binding.root, "Yeni hedef eklendi", Snackbar.LENGTH_SHORT)
+                Snackbar.make(binding.root, "New goal added", Snackbar.LENGTH_SHORT)
                     .setBackgroundTint(Color.CYAN)
                     .setTextColor(Color.BLUE)
                     .addCallback(object : Snackbar.Callback() {

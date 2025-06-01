@@ -16,5 +16,6 @@
     <string name="mainSnackbar">CONGRATS!! You reached your goal</string>
     <string name="goalsText">Purpose fuels innovation, innovation powers the economy.</string>
     <string name="goalsWarning">Please make sure about all empty spaces should be filled</string>
-
+    <string name="splashText"> We tryna calculate your fortune</string>
+    <string name="currency">₺</string>
 </resources>

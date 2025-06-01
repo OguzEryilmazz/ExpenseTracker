@@ -68,7 +68,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
                 android:fontFamily="@font/abril_fatface"
-                android:text="₺"
+                android:text="@string/currency"
                 app:layout_constraintBottom_toBottomOf="@+id/textGoalPrice"
                 app:layout_constraintStart_toEndOf="@+id/textGoalPrice"
                 app:layout_constraintTop_toTopOf="@+id/textGoalPrice" />
