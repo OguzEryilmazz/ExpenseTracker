@@ -1,4 +1,4 @@
-package com.example.expensetracker.ViewModel.Factory
+package com.example.expensetracker.viewmodel.Factory
 
 
 

@@ -72,6 +72,13 @@
         android:name="com.example.expensetracker.HedefEkleFragment"
         android:label="fragment_hedef_ekle"
         tools:layout="@layout/fragment_hedef_ekle" >
+
+        <argument
+            android:name="goal"
+            app:argType="com.example.expensetracker.data.entity.Goals"
+            app:nullable="true"
+            android:defaultValue="@null"/>
+
         <action
             android:id="@+id/goalsDonusGecis"
             app:destination="@id/hedefUrunFragment" />

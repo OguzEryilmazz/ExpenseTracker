@@ -23,4 +23,8 @@ interface GoalsDao {
     @Delete
     fun deleteGoals(goals: Goals)
 
+    @Update
+    fun updateGoal(goals: Goals)
+
+
 }

@@ -8,9 +8,8 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:background="@color/arkaPlanYesil"
-        android:backgroundTint="@color/arkaPlanYesil"
         tools:context=".HedefEkleFragment">
 
         <TextView
@@ -25,7 +24,6 @@
             android:textSize="20sp"
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
@@ -36,11 +34,23 @@
             android:layout_marginStart="64dp"
             android:layout_marginTop="32dp"
             android:fontFamily="@font/abril_fatface"
-            android:text="İmage:"
+            android:text="Image:"
             android:textSize="20sp"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/textView" />
+
+        <ImageView
+            android:id="@+id/imageGoal"
+            android:layout_width="207dp"
+            android:layout_height="210dp"
+            android:layout_marginTop="8dp"
+            android:background="@color/altMenu"
+            android:src="@drawable/icon_1_foreground"
+            android:elevation="5dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/textView8" />
 
         <TextView
             android:id="@+id/textView11"
@@ -55,6 +65,18 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/imageGoal" />
 
+        <EditText
+            android:id="@+id/editTextName"
+            android:layout_width="259dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:ems="10"
+            android:hint="Enter Name"
+            android:inputType="text"
+            android:textSize="20sp"
+            app:layout_constraintStart_toStartOf="@+id/textView11"
+            app:layout_constraintTop_toBottomOf="@+id/textView11" />
+
         <TextView
             android:id="@+id/textView12"
             android:layout_width="wrap_content"
@@ -68,20 +90,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/editTextName" />
 
-        <ImageView
-            android:id="@+id/imageGoal"
-            android:layout_width="207dp"
-            android:layout_height="210dp"
-            android:layout_marginTop="8dp"
-            android:background="@color/altMenu"
-            android:backgroundTint="@color/altMenu"
-            android:src="@drawable/icon_1_foreground"
-            android:elevation="5dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/textView8" />
-
         <EditText
             android:id="@+id/editTextPrice"
             android:layout_width="259dp"
@@ -94,24 +102,38 @@
             app:layout_constraintStart_toStartOf="@+id/textView12"
             app:layout_constraintTop_toBottomOf="@+id/textView12" />
 
-        <EditText
-            android:id="@+id/editTextName"
-            android:layout_width="259dp"
+        <TextView
+            android:id="@+id/textViewDescription"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginStart="64dp"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/abril_fatface"
+            android:text="Description:"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/editTextPrice" />
+
+        <EditText
+            android:id="@+id/editTextDescription"
+            android:layout_width="259dp"
+            android:layout_height="56dp"
             android:layout_marginTop="8dp"
             android:ems="10"
-            android:hint="Enter Name"
-            android:inputType="text"
+            android:hint="Enter Description"
+            android:inputType="textMultiLine"
+            android:minLines="3"
             android:textSize="20sp"
-            app:layout_constraintStart_toStartOf="@+id/textView11"
-            app:layout_constraintTop_toBottomOf="@+id/textView11" />
+            app:layout_constraintStart_toStartOf="@+id/textViewDescription"
+            app:layout_constraintTop_toBottomOf="@+id/textViewDescription" />
 
         <Button
             android:id="@+id/saveGoals"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:layout_marginBottom="150dp"
+            android:layout_marginBottom="32dp"
             android:backgroundTint="@color/arkaPlanYesil"
             android:fontFamily="@font/abril_fatface"
             android:text="Save"
@@ -120,7 +142,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/editTextPrice" />
+            app:layout_constraintTop_toBottomOf="@+id/editTextDescription" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>

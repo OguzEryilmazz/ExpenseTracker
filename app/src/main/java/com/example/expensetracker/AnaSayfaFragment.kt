@@ -76,7 +76,7 @@ class AnaSayfaFragment : Fragment() {
             }
         }
 
-        // Döviz birimi değişimini dinle
+        // Döviz değişimini gözle
         sharedCurrencyViewModel.currentCurrencyState.observe(viewLifecycleOwner) { state ->
             updateDisplayedAmount()
             adapter.setCurrency(state , usdRN ,euroRN)

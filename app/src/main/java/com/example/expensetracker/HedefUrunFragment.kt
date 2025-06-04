@@ -11,6 +11,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.Navigation
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.expensetracker.data.model.CurrencyDataStore
 import com.example.expensetracker.databinding.FragmentHedefUrunBinding
@@ -43,6 +44,10 @@ class HedefUrunFragment : Fragment() {
         adapter = GoalsAdapter()
         adapter.onDeleteClick = { goalsToDelete ->
             viewModel.deleteGoal(goalsToDelete)
+        }
+        adapter.onItemClick = {selectedGoal ->
+            val action = HedefUrunFragmentDirections.hedefEkleGecis(selectedGoal)
+            findNavController().navigate(action)
         }
         viewModel.allGoals.observe(viewLifecycleOwner) { goalsList ->
             adapter.updateGoals(goalsList)

@@ -29,5 +29,12 @@ class GoalsViewModel(application: Application) : AndroidViewModel(application) {
             goalsDao.deleteGoals(goals)  // Veriyi siliyoruz
         }
     }
+
+    fun updateGoal(goal: Goals) {
+        viewModelScope.launch(Dispatchers.IO) {
+            goalsDao.updateGoal(goal)
+        }
+    }
+
 }
 

@@ -6,7 +6,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import com.example.expensetracker.MainActivity
 import com.example.expensetracker.databinding.ActivitySplashScreenBinding
-import com.example.expensetracker.ViewModel.Factory.SplashViewModelFactory
+import com.example.expensetracker.viewmodel.Factory.SplashViewModelFactory
 import com.example.expensetracker.viewmodel.SplashViewModel
 import com.google.android.material.snackbar.Snackbar
 
@@ -26,7 +26,7 @@ class SplashScreenActivity : AppCompatActivity() {
             if (success) {
                 startActivity(Intent(this, MainActivity::class.java))
             } else {
-                Snackbar.make(binding.root, errorMessage ?: "Bilinmeyen hata", Snackbar.LENGTH_SHORT).show()
+                Snackbar.make(binding.root, errorMessage ?: "Hata", Snackbar.LENGTH_SHORT).show()
             }
         }
     }
