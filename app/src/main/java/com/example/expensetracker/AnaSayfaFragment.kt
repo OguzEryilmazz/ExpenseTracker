@@ -50,7 +50,6 @@ class AnaSayfaFragment : Fragment() {
 
         currencyDataStore = CurrencyDataStore(requireContext())
 
-
         adapter = SavesAdapter()
         adapter.onDeleteClick = { savesToDelete ->
             savesViewModel.deleteSave(savesToDelete)

@@ -116,6 +116,7 @@ class BirikimEkleFragment : Fragment() {
         val jumpUp = ObjectAnimator.ofFloat(coinImage, "translationY", 0f, -200f).apply {
             duration = 300
         }
+
         val hold = ObjectAnimator.ofFloat(coinImage, "translationY", -200f, -200f).apply {
             duration = 500
         }
@@ -135,8 +136,6 @@ class BirikimEkleFragment : Fragment() {
             })
             start()
         }
-
-
     }
 }
 

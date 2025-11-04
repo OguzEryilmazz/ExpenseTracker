@@ -19,7 +19,7 @@ class BottomSheetFragment : BottomSheetDialogFragment() {
 
 
         binding.imageViewSell.setOnClickListener {
-            dismiss()
+            this.dismiss()
             findNavController().navigate(R.id.harcamaEkleGecis)
         }
 

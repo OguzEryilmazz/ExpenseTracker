@@ -1,13 +1,10 @@
 package com.example.expensetracker.ui.adapter
 
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.core.app.NotificationCompat
 import androidx.recyclerview.widget.RecyclerView
-import com.example.expensetracker.data.entity.Expenses
-import com.example.expensetracker.data.entity.Goals
 import com.example.expensetracker.data.entity.Notifications
-import com.example.expensetracker.data.entity.Saves
 import com.example.expensetracker.databinding.CardDesignNotificationsBinding
 
 class NotificationsAdapter : RecyclerView.Adapter<NotificationsAdapter.NotificationsViewHolder>() {
@@ -34,6 +31,7 @@ class NotificationsAdapter : RecyclerView.Adapter<NotificationsAdapter.Notificat
 
     inner class NotificationsViewHolder(val binding: CardDesignNotificationsBinding) : RecyclerView.ViewHolder(binding.root)
 
+    @SuppressLint("NotifyDataSetChanged")
     fun updateNotifications(notifications: List <Notifications>){
         notificationsList= notifications
         notifyDataSetChanged()
